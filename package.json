@@ -1,0 +1,244 @@
+{
+  "name": "grok-changes",
+  "displayName": "Grok Changes",
+  "description": "Track file changes without Git. Instant diff view, per-chunk revert, FTP upload. Built for AI-assisted coding in VS Code and Windsurf — the perfect companion for Grok Build.",
+  "version": "1.0.0",
+  "publisher": "userID503",
+  "icon": "resources/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/userID503/grok-changes.git"
+  },
+  "bugs": {
+    "url": "https://github.com/userID503/grok-changes/issues"
+  },
+  "homepage": "https://github.com/userID503/grok-changes#readme",
+  "keywords": [
+    "changes",
+    "diff",
+    "revert",
+    "baseline",
+    "ai",
+    "grok",
+    "windsurf",
+    "gitless",
+    "track changes",
+    "productivity",
+    "ftp upload"
+  ],
+  "pricing": "Free",
+  "galleryBanner": {
+    "color": "#0d1117",
+    "theme": "dark"
+  },
+  "qna": "marketplace",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "SCM Providers"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "grokChanges",
+          "title": "Grok Changes",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "grokChanges": [
+        {
+          "id": "grokChanges.filesView",
+          "name": "Changed Files",
+          "icon": "resources/icon.svg",
+          "contextualTitle": "Grok Changes"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "grokChanges.filesView",
+        "contents": "No tracked changes yet.\nEdit any file and it will appear here automatically."
+      }
+    ],
+    "commands": [
+      {
+        "command": "grokChanges.openDiff",
+        "title": "Open Diff",
+        "category": "Grok Changes",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "grokChanges.revertFile",
+        "title": "Revert File",
+        "category": "Grok Changes",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "grokChanges.revertHunk",
+        "title": "Revert This Chunk",
+        "category": "Grok Changes"
+      },
+      {
+        "command": "grokChanges.revertSelection",
+        "title": "Grok: Revert This Chunk",
+        "category": "Grok Changes"
+      },
+      {
+        "command": "grokChanges.acceptFile",
+        "title": "Accept File (Clear Baseline)",
+        "category": "Grok Changes",
+        "icon": "$(check)"
+      },
+      {
+        "command": "grokChanges.acceptAll",
+        "title": "Accept All",
+        "category": "Grok Changes",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "grokChanges.refresh",
+        "title": "Refresh",
+        "category": "Grok Changes",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "grokChanges.captureUnsaved",
+        "title": "Capture Unsaved Files as Baseline",
+        "category": "Grok Changes",
+        "icon": "$(record)"
+      },
+      {
+        "command": "grokChanges.setBaselineCurrentFile",
+        "title": "Set Baseline = Current File State",
+        "category": "Grok Changes"
+      },
+      {
+        "command": "grokChanges.agentWriteFile",
+        "title": "Grok Build: Write File (proper baseline + tracking)",
+        "category": "Grok Changes"
+      },
+      {
+        "command": "grokChanges.agentPrepareForEdit",
+        "title": "Grok Build: Prepare baselines before edit (for hooks)",
+        "category": "Grok Changes"
+      },
+      {
+        "command": "grokChanges.acceptHunk",
+        "title": "Accept This Chunk",
+        "category": "Grok Changes"
+      },
+      {
+        "command": "grokChanges.uploadFile",
+        "title": "Upload to FTP",
+        "category": "Grok Changes",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "grokChanges.uploadAll",
+        "title": "Upload All to FTP",
+        "category": "Grok Changes",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "grokChanges.configureFtp",
+        "title": "Configure FTP",
+        "category": "Grok Changes"
+      },
+      {
+        "command": "grokChanges.rescan",
+        "title": "Rescan for External Changes",
+        "category": "Grok Changes",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "grokChanges.rescan",
+          "when": "view == grokChanges.filesView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "grokChanges.acceptAll",
+          "when": "view == grokChanges.filesView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "grokChanges.captureUnsaved",
+          "when": "view == grokChanges.filesView",
+          "group": "navigation@3"
+        },
+        {
+          "command": "grokChanges.uploadAll",
+          "when": "view == grokChanges.filesView",
+          "group": "navigation@4"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "grokChanges.openDiff",
+          "when": "view == grokChanges.filesView && viewItem == changedFile",
+          "group": "inline@1"
+        },
+        {
+          "command": "grokChanges.acceptFile",
+          "when": "view == grokChanges.filesView && viewItem == changedFile",
+          "group": "inline@2"
+        },
+        {
+          "command": "grokChanges.revertFile",
+          "when": "view == grokChanges.filesView && viewItem == changedFile",
+          "group": "inline@3"
+        },
+        {
+          "command": "grokChanges.uploadFile",
+          "when": "view == grokChanges.filesView && viewItem == changedFile",
+          "group": "inline@4"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "grokChanges.revertSelection",
+          "when": "editorTextFocus && resourceScheme == file",
+          "group": "1_modification@99"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "grokChanges.revertHunk",
+          "when": "false"
+        },
+        {
+          "command": "grokChanges.acceptHunk",
+          "when": "false"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "npm run build && vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "diff": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/diff": "^5.2.1",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.24.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.4.0"
+  }
+}
